@@ -2,6 +2,6 @@ fastapi==0.115.12
 uvicorn[standard]==0.34.0
 python-multipart==0.0.20
 huggingface_hub==0.30.2
-onnxruntime==1.21.0
+onnxruntime==1.20.1
 numpy==2.2.4
 Pillow==11.1.0
