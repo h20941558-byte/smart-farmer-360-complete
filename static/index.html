@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b24">
+<title>SMART FARMER 360 – AI Doctor</title>
+<style>
+:root{--bg:#f3f7f2;--card:#fff;--green:#176b45;--dark:#102b24;--muted:#65766d;--line:#dce8df}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:system-ui,-apple-system,"Noto Sans Tamil",sans-serif;color:var(--dark)}
+header{background:linear-gradient(135deg,#102b24,#176b45);color:white;padding:24px 18px 30px;border-radius:0 0 24px 24px}
+header h1{font-size:23px;margin:0 0 6px}header p{margin:0;color:#d9eee1;font-size:13px}
+main{max-width:680px;margin:-14px auto 30px;padding:0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 6px 22px #173b2410}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.tag{font-size:11px;background:#e4f4e9;color:#176b45;padding:6px 9px;border-radius:20px;font-weight:700}
+label{display:block;font-weight:700;font-size:14px;margin:12px 0 7px}
+select,input[type=file]{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit}
+.preview{width:100%;max-height:280px;object-fit:contain;border-radius:12px;margin-top:12px;background:#edf3ed;display:none}
+button{width:100%;border:0;border-radius:12px;background:var(--green);color:white;padding:14px;font-weight:750;font-size:15px;margin-top:14px}
+button:disabled{opacity:.55}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}.result{display:none}.result h2{font-size:18px;margin:8px 0}.result ul{padding-left:20px;line-height:1.7;font-size:14px}.status{font-weight:800;color:var(--green)}.error{color:#b42318}
+#lang{width:auto;padding:7px;border-radius:9px;border:1px solid #ffffff55;background:#fff;color:#102b24}
+</style>
+</head>
+<body>
+<header>
+ <div class="row"><div><h1>🌱 SMART FARMER 360</h1><p id="subtitle">AI பயிர் ஆரோக்கிய பரிசோதனை</p></div>
+ <select id="lang" aria-label="Language"><option value="ta">தமிழ்</option><option value="en">English</option></select></div>
+</header>
+<main>
+ <section class="card">
+  <div class="row"><strong id="uploadTitle">இலை / தாவரப் படம்</strong><span class="tag">SAROX AI</span></div>
+  <label id="photoLabel" for="photo">படத்தைத் தேர்வு செய்யவும்</label>
+  <input id="photo" type="file" accept="image/*" capture="environment">
+  <img id="preview" class="preview" alt="Selected plant image">
+  <p class="muted" id="hint">தெளிவான படம் எடுக்கவும். இலை முழுவதும் தெரிய வேண்டும். அதிகபட்சம் 12 MB.</p>
+  <button id="analyze">AI மூலம் பரிசோதிக்கவும்</button>
+  <p class="muted" id="busy" aria-live="polite"></p>
+ </section>
+ <section class="card result" id="result" aria-live="polite">
+  <div class="row"><strong id="resultTitle">AI முடிவு</strong><span class="tag" id="confidence"></span></div>
+  <h2 id="diagnosis"></h2>
+  <p id="crop"></p>
+  <p id="organ"></p>
+  <h3 id="adviceTitle">பரிந்துரைகள்</h3>
+  <ul id="advice"></ul>
+  <p class="muted" id="disclaimer"></p>
+ </section>
+ <section class="card">
+  <strong id="noteTitle">முக்கிய குறிப்பு</strong>
+  <p class="muted" id="note">AI முடிவு ஆரம்பகட்ட உதவி மட்டுமே. நிபுணரிடம் உறுதிப்படுத்தவும். எல்லா பயிர்களும் இந்த model-ல் இல்லை.</p>
+ </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const copy={
+ta:{subtitle:"AI பயிர் ஆரோக்கிய பரிசோதனை",upload:"இலை / தாவரப் படம்",photo:"படத்தைத் தேர்வு செய்யவும்",hint:"தெளிவான படம் எடுக்கவும். இலை முழுவதும் தெரிய வேண்டும். அதிகபட்சம் 12 MB.",analyze:"AI மூலம் பரிசோதிக்கவும்",busy:"AI model தயார் ஆகிறது; முதல் முறை சிறிது நேரம் ஆகலாம்...",result:"AI முடிவு",advice:"பரிந்துரைகள்",noteTitle:"முக்கிய குறிப்பு",note:"AI முடிவு ஆரம்பகட்ட உதவி மட்டுமே. நிபுணரிடம் உறுதிப்படுத்தவும். எல்லா பயிர்களும் இந்த model-ல் இல்லை.",err:"படத்தைத் தேர்வு செய்யவும்.",healthy:"ஆரோக்கியமாக இருக்கலாம்",uncertain:"உறுதியான முடிவு கிடைக்கவில்லை",unknown:"அறியப்படாத படம்",crop:"பயிர்",organ:"தாவரப் பகுதி",disclaimer:"இது உறுதி செய்யப்பட்ட diagnosis அல்ல. சிகிச்சைக்கு முன் வேளாண்மை நிபுணரை அணுகவும்."},
+en:{subtitle:"AI crop health screening",upload:"Leaf / plant photo",photo:"Choose an image",hint:"Use a clear photo with the full leaf visible. Maximum 12 MB.",analyze:"Analyze with AI",busy:"Waking the AI model; first request may take longer...",result:"AI result",advice:"Suggested next steps",noteTitle:"Important",note:"AI output is only an initial screening. Confirm with an expert. This model does not cover every crop.",err:"Please choose an image.",healthy:"Likely healthy",uncertain:"No reliable prediction",unknown:"Unrecognized image",crop:"Crop",organ:"Plant part",disclaimer:"This is not a confirmed diagnosis. Consult an agricultural expert before treatment."}
+};
+function setLang(){let c=copy[$("lang").value];$("subtitle").textContent=c.subtitle;$("uploadTitle").textContent=c.upload;$("photoLabel").textContent=c.photo;$("hint").textContent=c.hint;$("analyze").textContent=c.analyze;$("resultTitle").textContent=c.result;$("adviceTitle").textContent=c.advice;$("noteTitle").textContent=c.noteTitle;$("note").textContent=c.note}
+$("lang").addEventListener("change",setLang);setLang();
+$("photo").addEventListener("change",()=>{let f=$("photo").files[0];if(!f)return;$("preview").src=URL.createObjectURL(f);$("preview").style.display="block"});
+$("analyze").addEventListener("click",async()=>{
+ const f=$("photo").files[0],lang=$("lang").value,c=copy[lang];if(!f){$("busy").textContent=c.err;return}
+ if(f.size>12*1024*1024){$("busy").textContent=lang==="ta"?"12 MB-க்கு குறைவான படத்தைத் தேர்வு செய்யவும்.":"Choose an image under 12 MB.";return}
+ $("analyze").disabled=true;$("busy").textContent=c.busy;$("result").style.display="none";
+ try{
+  const fd=new FormData();fd.append("file",f);fd.append("language",lang);
+  const r=await fetch("/predict",{method:"POST",body:fd});const data=await r.json();
+  if(!r.ok)throw new Error(data.detail||"Request failed");
+  const x=data.result||{},status=x.status||"uncertain";
+  let label=x.display_name||x.predicted_class|| (status==="unknown"?c.unknown:c.uncertain);
+  if(x.is_healthy===true)label=c.healthy;
+  if(status==="uncertain")label=c.uncertain;if(status==="unknown")label=c.unknown;
+  $("diagnosis").textContent=label;
+  $("confidence").textContent=typeof x.confidence==="number"?Math.round(x.confidence*100)+"%":"—";
+  $("crop").textContent=(lang==="ta"?"பயிர்: ":"Crop: ")+(x.crop||"—");
+  $("organ").textContent=(lang==="ta"?"பகுதி: ":"Plant part: ")+(x.organ||"—");
+  $("advice").innerHTML="";(x.advice||[]).forEach(a=>{let li=document.createElement("li");li.textContent=a;$("advice").appendChild(li)});
+  $("disclaimer").textContent=x.disclaimer||c.disclaimer;
+  $("result").style.display="block";$("busy").textContent="";
+ }catch(e){$("busy").textContent=e.message;$("busy").className="error"}
+ finally{$("analyze").disabled=false}
+});
+</script>
+</body>
+</html>
