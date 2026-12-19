@@ -66,7 +66,11 @@ $("analyze").addEventListener("click",async()=>{
  $("analyze").disabled=true;$("busy").textContent=c.busy;$("result").style.display="none";
  try{
   const fd=new FormData();fd.append("file",f);fd.append("language",lang);
-  const r=await fetch("/predict",{method:"POST",body:fd});const data=await r.json();
+  const r=await fetch("https://smart-farmer-360-complete-1.onrender.com/predict",{
+  method:"POST",
+  body:fd
+});
+const data=await r.json();
   if(!r.ok)throw new Error(data.detail||"Request failed");
   const x=data.result||{},status=x.status||"uncertain";
   let label=x.display_name||x.predicted_class|| (status==="unknown"?c.unknown:c.uncertain);
