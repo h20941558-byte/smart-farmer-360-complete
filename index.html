@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#104b35">
+<title>SMART FARMER 360</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap');
+:root{--green:#176b49;--deep:#104b35;--lime:#c8f078;--bg:#f3f7f2;--ink:#172d22;--muted:#78877e;--line:#e4ebe4;--white:#fff;--shadow:0 8px 26px rgba(23,65,43,.07)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font-family:Inter,"Noto Sans Tamil",sans-serif}
+body{display:flex;justify-content:center}.app-shell{width:100%;max-width:520px;min-height:100dvh;background:var(--bg);position:relative;box-shadow:0 0 50px #0d2d1910;padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+.topbar{height:70px;padding:0 18px;display:flex;align-items:center;justify-content:space-between;background:#f8fbf7;position:sticky;top:0;z-index:5;border-bottom:1px solid #edf1ed}
+.brand{display:flex;align-items:center;gap:9px;color:var(--deep);text-decoration:none;font-size:17px;font-weight:800;letter-spacing:-.5px}.brand-mark{font-size:27px}.brand b{color:var(--green)}
+.lang-btn{border:1px solid #dce9df;border-radius:30px;background:#fff;color:var(--green);padding:9px 12px;font-weight:700;font-size:12px}.lang-btn i{color:#a4b4a8;font-style:normal;margin:0 3px}
+.screen{padding:18px 16px 28px;min-height:calc(100dvh - 152px)}.eyebrow{font-size:12px;letter-spacing:1.3px;text-transform:uppercase;color:var(--green);font-weight:800;margin:4px 0 8px}
+h1{font-size:27px;line-height:1.25;margin:0 0 7px;font-weight:800;letter-spacing:-.7px}h2{font-size:21px;line-height:1.3;margin:0;font-weight:800;letter-spacing:-.4px}h3{font-size:16px;margin:0;font-weight:750}.sub{color:var(--muted);font-size:13px;line-height:1.65;margin:0}
+.hero{margin-top:17px;border-radius:26px;padding:22px 19px 18px;background:linear-gradient(135deg,#104b35,#23865a);color:#fff;box-shadow:0 12px 28px #176b4925;overflow:hidden;position:relative}.hero:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-75px;top:-80px;box-shadow:0 0 0 24px #ffffff09,0 0 0 48px #ffffff06}.hero h1{font-size:25px;max-width:300px}.hero .sub{color:#d7eadf;font-size:13px}.hero-action{margin-top:18px;width:100%;border:0;border-radius:14px;background:var(--lime);color:#183d29;padding:14px 12px;font-weight:800;font-size:15px;box-shadow:0 4px 0 #8bbf4b;position:relative;z-index:1}
+.section-head{display:flex;align-items:end;justify-content:space-between;margin:25px 2px 13px}.section-head .sub{margin-top:4px}.text-link{border:0;background:none;color:var(--green);font-weight:800;font-size:12px;padding:7px 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}.stat{background:#fff;border:1px solid var(--line);border-radius:17px;padding:14px;box-shadow:var(--shadow)}.stat-icon{width:35px;height:35px;border-radius:12px;background:#eff8ee;display:grid;place-items:center;font-size:18px;margin-bottom:10px}.stat strong{font-size:21px;display:block}.stat span{font-size:12px;color:var(--muted)}
+.tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tool-card{background:#fff;border:1px solid var(--line);border-radius:19px;padding:15px 13px;min-height:135px;text-align:left;box-shadow:var(--shadow);color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:8px}.tool-icon{width:40px;height:40px;border-radius:14px;background:#eff8ee;display:grid;place-items:center;font-size:21px}.tool-card b{font-size:14px;line-height:1.45}.tool-card small{color:var(--muted);font-size:11px;line-height:1.5}
+.list{display:flex;flex-direction:column;gap:11px}.list-card{display:flex;align-items:center;gap:13px;padding:15px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);text-align:left;width:100%;color:var(--ink)}.list-icon{width:44px;height:44px;border-radius:15px;background:#eff8ee;display:grid;place-items:center;font-size:23px;flex:none}.list-card .copy{flex:1;min-width:0}.list-card b{display:block;font-size:15px;line-height:1.5}.list-card small{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:3px}.chev{font-size:24px;color:#8aa596}
+.bottom-nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:520px;height:calc(72px + env(safe-area-inset-bottom));padding:7px 10px calc(7px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #e9eee9;display:flex;justify-content:space-around;z-index:10}.nav-item{border:0;background:none;color:#87948b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:62px}.nav-item span{font-size:22px;line-height:1.1}.nav-item small{font-family:inherit;font-size:11px;font-weight:700}.nav-item.active{color:var(--green)}
+.page-title{margin:4px 0 18px}.page-title h1{margin-bottom:5px}.crop-list{display:flex;flex-direction:column;gap:10px}.crop{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:13px 14px}.crop .leaf{font-size:23px}.crop b{font-size:15px}.crop small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:var(--shadow);margin-bottom:13px}.upload{border:1.5px dashed #a9c9b1;background:#f8fcf7;border-radius:18px;padding:24px 15px;text-align:center}.upload .camera{font-size:38px}.upload p{font-size:13px;color:var(--muted);line-height:1.6}.primary{background:var(--green);color:#fff;border:0;border-radius:13px;padding:13px 16px;font-weight:800;font-size:14px;width:100%}.secondary{background:#edf7ee;color:var(--green);border:1px solid #d9ebdc;border-radius:13px;padding:12px 15px;font-weight:800;font-size:13px}
+input[type=file]{display:none}.preview{width:100%;max-height:250px;object-fit:cover;border-radius:14px;margin-top:13px;display:none}
+.form-field{margin:13px 0}.form-field label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.form-field input{width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fbfdfb}
+.notice{background:#fff8e9;border:1px solid #f3e3bd;border-radius:15px;padding:13px;color:#80622c;font-size:12px;line-height:1.6;margin-top:13px}
+.empty{padding:32px 15px;text-align:center;color:var(--muted)}.empty strong{display:block;color:var(--ink);margin:10px 0 5px}
+@media(min-width:521px){.app-shell{border-left:1px solid #e8eee8;border-right:1px solid #e8eee8}}
+
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" onclick="navigate('home');return false"><span class="brand-mark">🌿</span><span>SMART FARMER <b>360</b></span></a>
+    <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">தமிழ் <i>|</i> EN</button>
+  </header>
+  <main id="screen" class="screen" aria-live="polite"></main>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button class="nav-item active" data-page="home" onclick="navigate('home')"><span>⌂</span><small data-ta="முகப்பு" data-en="Home">முகப்பு</small></button>
+    <button class="nav-item" data-page="scan" onclick="navigate('scan')"><span>▧</span><small data-ta="ஸ்கேன்" data-en="Scan">ஸ்கேன்</small></button>
+    <button class="nav-item" data-page="crops" onclick="navigate('crops')"><span>🌱</span><small data-ta="பயிர்கள்" data-en="Crops">பயிர்கள்</small></button>
+    <button class="nav-item" data-page="profile" onclick="navigate('profile')"><span>♙</span><small data-ta="சுயவிவரம்" data-en="Profile">சுயவிவரம்</small></button>
+  </nav>
+</div>
+<script>
+let lang='ta', current='home';
+const crops=[['🌾','நெல்','Paddy'],['🫘','உளுந்து','Black gram'],['🍅','தக்காளி','Tomato'],['🍆','கத்திரிக்காய்','Brinjal'],['🥒','புடலங்காய்','Snake gourd'],['🥬','சுரைக்காய்','Bottle gourd'],['🌿','வெண்டைக்காய்','Okra'],['🥜','வேர்க்கடலை','Groundnut']];
+const modules=[
+['🔬','AI பயிர் நோய் கண்டறிதல்','AI Crop Disease Detection','படம் எடுத்து பயிரின் ஆரோக்கியத்தை ஆய்வு செய்யுங்கள்','Scan a leaf to check crop health','scan'],
+['🌾','பயிர் பரிந்துரை','Crop Recommendation','மண் மற்றும் பருவத்திற்கு ஏற்ற பயிர்கள்','Crops suited to soil and season','recommend'],
+['🌦️','நேரடி வானிலை','Live Weather','உங்கள் பகுதியில் வானிலைத் தகவல்','Weather information for your area','weather'],
+['🧪','மண் & உர மேலாண்மை','Soil & Fertilizer','மண் பரிசோதனை மற்றும் உர வழிகாட்டுதல்','Soil testing and fertilizer guidance','soil'],
+['📈','சந்தை விலை','Market Prices','விவசாயப் பொருட்களின் சந்தை விலை','Agricultural market prices','market'],
+['🏛️','அரசு திட்டங்கள்','Government Schemes','விவசாயிகளுக்கான அரசு உதவிகள்','Government support for farmers','schemes'],
+['📰','வேளாண் செய்திகள்','Agriculture News','புதிய செய்திகள் மற்றும் அறிவிப்புகள்','Latest news and updates','news'],
+['🤝','விவசாயிகள் சமூகம்','Farmer Community','மற்ற விவசாயிகளுடன் தொடர்பு கொள்ளுங்கள்','Connect with other farmers','community'],
+['📍','அருகிலுள்ள சேவைகள்','Nearby Services','விதை, உரம் மற்றும் வேளாண் சேவைகள்','Seeds, fertilizer and farm services','services'],
+['⚙️','அமைப்புகள்','Settings','மொழி மற்றும் செயலி அமைப்புகள்','Language and app settings','settings']
+];
+const t=(ta,en)=>lang==='ta'?ta:en;
+function navigate(page){current=page;document.querySelectorAll('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.page===page));render();}
+function toggleLanguage(){lang=lang==='ta'?'en':'ta';document.documentElement.lang=lang==='ta'?'ta':'en';document.getElementById('langBtn').innerHTML=lang==='ta'?'தமிழ் <i>|</i> EN':'தமிழ் <i>|</i> EN';render();}
+function render(){
+ const s=document.getElementById('screen');
+ if(current==='home'){s.innerHTML=home();return;}
+ if(current==='crops'){s.innerHTML=cropPage();return;}
+ if(current==='scan'){s.innerHTML=scanPage();return;}
+ if(current==='profile'){s.innerHTML=profilePage();return;}
+ const m=modules.find(x=>x[5]===current);s.innerHTML=modulePage(m);
+}
+function home(){return `
+ <div class="eyebrow">${t('விவசாயத் துணை','YOUR FARMING COMPANION')}</div>
+ <h1>${t('வணக்கம் விவசாயி 👋','Welcome, Farmer 👋')}</h1><p class="sub">${t('உங்கள் பயிர்களுக்கு ஸ்மார்ட் பாதுகாப்பும் வழிகாட்டுதலும்','Smart protection and guidance for your crops')}</p>
+ <section class="hero"><div class="eyebrow" style="color:#bfe7c8">${t('SMART FARMING • SMART FUTURE','SMART FARMING • SMART FUTURE')}</div><h1>${t('உங்கள் பயிர். உங்கள் கவனம். எங்கள் உதவி.','Your crops. Your care. Our support.')}</h1><p class="sub">${t('பயிர் ஆரோக்கியத்தை அறிய இன்றே ஸ்கேன் செய்யுங்கள்.','Scan your crop to understand its health.')}</p><button class="hero-action" onclick="navigate('scan')">📷 &nbsp;${t('பயிரை ஸ்கேன் செய்','SCAN YOUR CROP')} &nbsp; →</button></section>
+ <div class="stats"><div class="stat"><div class="stat-icon">🌱</div><strong>08</strong><span>${t('ஆதரிக்கப்படும் பயிர்கள்','Supported crops')}</span></div><div class="stat"><div class="stat-icon">🧠</div><strong>AI</strong><span>${t('நோய் கண்டறிதல்','Disease detection')}</span></div></div>
+ <div class="section-head"><div><h2>${t('விவசாயக் கருவிகள்','Farming Tools')}</h2><p class="sub">${t('உங்கள் தினசரி விவசாய உதவிகள்','Your everyday farming assistance')}</p></div><button class="text-link" onclick="navigate('crops')">${t('அனைத்தும்','All')}</button></div>
+ <div class="tools-grid">${modules.slice(0,6).map(m=>`<button class="tool-card" onclick="navigate('${m[5]}')"><span class="tool-icon">${m[0]}</span><b>${t(m[1],m[2])}</b><small>${t(m[3],m[4])}</small></button>`).join('')}</div>
+ <div class="section-head"><div><h2>${t('மேலும் சேவைகள்','More Services')}</h2></div></div><div class="list">${modules.slice(6).map(m=>listCard(m)).join('')}</div>`}
+function listCard(m){return `<button class="list-card" onclick="navigate('${m[5]}')"><span class="list-icon">${m[0]}</span><span class="copy"><b>${t(m[1],m[2])}</b><small>${t(m[3],m[4])}</small></span><span class="chev">›</span></button>`}
+function cropPage(){return `<div class="page-title"><div class="eyebrow">${t('பயிர் நூலகம்','CROP LIBRARY')}</div><h1>${t('உங்கள் பயிர்கள்','Your Crops')}</h1><p class="sub">${t('முதல் கட்டத்தில் 8 பயிர்களுக்கு ஆதரவு','8 crops supported in the first release')}</p></div><div class="crop-list">${crops.map(c=>`<div class="crop"><span class="leaf">${c[0]}</span><div><b>${t(c[1],c[2])}</b><small>${t('AI நோய் கண்டறிதலுக்கான பயிர் பட்டியல்','Available for AI disease screening')}</small></div></div>`).join('')}</div>`}
+function scanPage(){return `<div class="page-title"><div class="eyebrow">${t('AI பயிர் ஆய்வகம்','AI CROP LAB')}</div><h1>${t('பயிர் நோய் கண்டறிதல்','Crop Disease Detection')}</h1><p class="sub">${t('பாதிக்கப்பட்ட இலை அல்லது பயிரின் தெளிவான படத்தைத் தேர்வு செய்யுங்கள்.','Choose a clear photo of the affected leaf or crop.')}</p></div><div class="panel"><div class="upload"><div class="camera">📷</div><h3>${t('பயிர் படத்தை பதிவேற்றுங்கள்','Upload a crop image')}</h3><p>${t('இலையை அருகில் வைத்து, நல்ல வெளிச்சத்தில் படம் எடுக்கவும்.','Take a close, well-lit photo of the leaf.')}</p><button class="secondary" onclick="document.getElementById('cropFile').click()">${t('படத்தை தேர்வு செய்','Choose Image')}</button><input id="cropFile" type="file" accept="image/*" capture="environment" onchange="previewImage(event)"><img id="preview" class="preview" alt="Selected crop image"></div><div class="form-field"><label>${t('பயிர் வகை','Crop type')}</label><select id="cropType" class="form-field" style="width:100%;padding:13px;border:1px solid var(--line);border-radius:12px;background:#fff;font:inherit">${crops.map((c,i)=>`<option value="${['paddy','black_gram','tomato','brinjal','snake_gourd','bottle_gourd','okra','groundnut'][i]}">${t(c[1],c[2])}</option>`).join('')}</select></div><button class="primary" id="analyzeBtn" onclick="showAiNotice()">${t('AI மூலம் ஆய்வு செய்','Analyze with AI')}</button><div id="scanNotice" class="notice">${t('படத்தைத் தேர்வு செய்து AI ஆய்வு செய்யுங்கள். API Key பாதுகாப்பாக Backend-ல் இருக்கும்.','Choose an image and run AI assessment. The API key stays securely on the backend.')}</div><div id="diagnosisResult"></div></div>`}
+function previewImage(e){const f=e.target.files[0];if(!f)return;const img=document.getElementById('preview');img.src=URL.createObjectURL(f);img.style.display='block';}
+async function showAiNotice(){
+ const file=document.getElementById('cropFile').files[0];
+ const crop=document.getElementById('cropType').value;
+ const n=document.getElementById('scanNotice');
+ const result=document.getElementById('diagnosisResult');
+ const btn=document.getElementById('analyzeBtn');
+ if(!file){n.textContent=t('முதலில் பயிர் படத்தைத் தேர்வு செய்யுங்கள்.','Please choose a crop image first.');return;}
+ if(file.size>10*1024*1024){n.textContent=t('படம் 10 MB-க்கு குறைவாக இருக்க வேண்டும்.','Image must be smaller than 10 MB.');return;}
+ btn.disabled=true;btn.style.opacity='.6';n.textContent=t('AI ஆய்வு நடைபெறுகிறது... சிறிது நேரம் காத்திருக்கவும்.','AI assessment in progress... please wait.');result.innerHTML='';
+ try{
+  const data=new FormData();data.append('file',file);data.append('crop',crop);data.append('language',lang);
+  const response=await fetch('/api/diagnose',{method:'POST',body:data});
+  const payload=await response.json();
+  if(!response.ok) throw new Error(payload.detail||payload.message||'API request failed');
+  n.textContent=t('ஆய்வு முடிந்தது. கீழே முடிவைப் பார்க்கவும்.','Assessment completed. See the result below.');
+  result.innerHTML=renderDiagnosis(payload);
+ }catch(err){n.textContent=(lang==='ta'?'பிழை: ':'Error: ')+(err.message||'Unknown error');}
+ finally{btn.disabled=false;btn.style.opacity='1';}
+}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function renderDiagnosis(d){
+ const ta=lang==='ta';
+ const title=d.status==='healthy'?(ta?'பயிர் ஆரோக்கியமாக உள்ளது':'Plant appears healthy'):(d.status==='disease_detected'?(ta?'நோய் அறிகுறி கண்டறியப்பட்டது':'Possible health issue detected'):(ta?'உறுதியான முடிவு கிடைக்கவில்லை':'No reliable conclusion'));
+ const list=(d.diseases||[]).map(x=>`<div style="border-top:1px solid var(--line);padding:12px 0"><b>${esc(x.name)}</b><div class="sub">${ta?'நம்பகத்தன்மை':'Confidence'}: ${Math.round((x.probability||0)*100)}%</div>${x.description?`<p class="sub" style="margin-top:6px">${esc(x.description)}</p>`:''}${x.cause?`<p class="sub">${ta?'காரணம்':'Cause'}: ${esc(x.cause)}</p>`:''}${x.prevention?.length?`<p class="sub">${ta?'தடுப்பு':'Prevention'}: ${esc(x.prevention.join('; '))}</p>`:''}${x.biological?.length?`<p class="sub">${ta?'உயிரியல் மேலாண்மை':'Biological management'}: ${esc(x.biological.join('; '))}</p>`:''}${x.chemical?.length?`<p class="sub">${ta?'இரசாயன வழிகாட்டுதல்':'Chemical guidance'}: ${esc(x.chemical.join('; '))}</p>`:''}</div>`).join('');
+ return `<section class="panel" style="margin-top:14px"><div class="eyebrow">${ta?'AI ஆய்வு முடிவு':'AI ASSESSMENT RESULT'}</div><h2>${title}</h2><p class="sub" style="margin-top:6px">${esc(d.message||'')}</p>${d.top_confidence!=null?`<p class="sub" style="margin-top:8px">${ta?'முதன்மை மதிப்பீட்டு நம்பகத்தன்மை':'Top assessment confidence'}: ${Math.round(d.top_confidence*100)}%</p>`:''}${list||`<p class="sub" style="margin-top:12px">${ta?'நோய் பரிந்துரைகள் கிடைக்கவில்லை. தெளிவான புதிய படத்தைப் பதிவேற்றவும்.':'No disease suggestions were returned. Try a clearer image.'}</p>`}<div class="notice">${ta?'AI முடிவு வழிகாட்டுதலுக்கானது மட்டுமே. மருந்து அல்லது தெளிப்பு அளவை வேளாண்மை அலுவலரின் ஆலோசனை இல்லாமல் தீர்மானிக்க வேண்டாம்.':'AI output is advisory only. Do not decide pesticide or spray dosage without a local agricultural expert.'}</div></section>`;
+}
+function profilePage(){return `<div class="page-title"><div class="eyebrow">${t('விவசாயி கணக்கு','FARMER ACCOUNT')}</div><h1>${t('சுயவிவரம்','Profile')}</h1><p class="sub">${t('உங்கள் விவரங்களை இங்கே நிர்வகிக்கலாம்.','Manage your details here.')}</p></div><div class="panel"><div class="list-icon" style="margin-bottom:14px">👨‍🌾</div><h2>${t('விவசாயி','Farmer')}</h2><p class="sub">${t('உங்கள் பெயர் மற்றும் விவரங்களை பதிவு செய்யலாம்.','Add your name and personal details.')}</p><div class="form-field"><label>${t('பெயர்','Name')}</label><input placeholder="${t('உங்கள் பெயர்','Your name')}"></div><div class="form-field"><label>${t('மொபைல் எண்','Mobile number')}</label><input type="tel" placeholder="00000 00000"></div><button class="primary" onclick="alert('${t('சுயவிவர சேமிப்பு அடுத்த கட்டத்தில் இணைக்கப்படும்.','Profile saving will be connected in a later build.')}')">${t('சேமி','Save')}</button></div>`}
+function modulePage(m){return `<div class="page-title"><button class="text-link" onclick="navigate('home')">← ${t('முகப்பு','Home')}</button><div class="eyebrow">${t('SMART FARMER 360 சேவை','SMART FARMER 360 SERVICE')}</div><h1>${t(m[1],m[2])}</h1><p class="sub">${t(m[3],m[4])}</p></div><div class="panel"><div class="list-icon" style="margin-bottom:14px">${m[0]}</div><h2>${t('இந்த பகுதி உருவாக்கத்தில் உள்ளது','This module is being developed')}</h2><p class="sub" style="margin-top:8px">${t('இந்த சேவைக்கான முழு செயல்பாடுகள் அடுத்த கட்டங்களில் இணைக்கப்படும்.','Full functionality for this service will be connected in upcoming development stages.')}</p></div>`}
+render();
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
+</script>
+</body>
+</html>
